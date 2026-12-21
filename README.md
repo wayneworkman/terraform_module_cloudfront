@@ -185,6 +185,7 @@ module "subdomain-domain-root" {
 
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
+| `web_acl_arn` | string | `null` | Optional ARN of an existing CLOUDFRONT-scoped WAFv2 Web ACL (in `us-east-1`) to attach. Takes precedence over `enable_waf`. |
 | `enable_waf` | bool | `false` | Enable AWS WAFv2 protection for CloudFront |
 | `waf_mode` | string | `"geo_blocking"` | WAF mode: 'geo_blocking', 'ip_allowlist', or 'both' |
 | `waf_default_action` | string | `"allow"` | Default action for requests not matching any rule: 'allow' or 'block' |

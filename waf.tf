@@ -3,7 +3,7 @@ locals {
 }
 
 resource "aws_wafv2_ip_set" "ipv4_allowlist" {
-  count              = var.enable_waf && (var.waf_mode == "ip_allowlist" || var.waf_mode == "both") && length(var.allowed_ip_ranges) > 0 ? 1 : 0
+  count              = var.web_acl_arn == null && var.enable_waf && (var.waf_mode == "ip_allowlist" || var.waf_mode == "both") && length(var.allowed_ip_ranges) > 0 ? 1 : 0
   provider           = aws.virginia
   name               = "${local.waf_name_prefix}_ipv4_allowlist"
   scope              = "CLOUDFRONT"
@@ -17,7 +17,7 @@ resource "aws_wafv2_ip_set" "ipv4_allowlist" {
 }
 
 resource "aws_wafv2_ip_set" "ipv6_allowlist" {
-  count              = var.enable_waf && (var.waf_mode == "ip_allowlist" || var.waf_mode == "both") && length(var.allowed_ipv6_ranges) > 0 ? 1 : 0
+  count              = var.web_acl_arn == null && var.enable_waf && (var.waf_mode == "ip_allowlist" || var.waf_mode == "both") && length(var.allowed_ipv6_ranges) > 0 ? 1 : 0
   provider           = aws.virginia
   name               = "${local.waf_name_prefix}_ipv6_allowlist"
   scope              = "CLOUDFRONT"
@@ -31,7 +31,7 @@ resource "aws_wafv2_ip_set" "ipv6_allowlist" {
 }
 
 resource "aws_wafv2_web_acl" "main" {
-  count    = var.enable_waf ? 1 : 0
+  count    = var.web_acl_arn == null && var.enable_waf ? 1 : 0
   provider = aws.virginia
   name     = "${local.waf_name_prefix}_waf"
   scope    = "CLOUDFRONT"

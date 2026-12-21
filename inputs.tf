@@ -37,6 +37,12 @@ variable "project" {
   type = string
 }
 
+variable "web_acl_arn" {
+  type        = string
+  default     = null
+  description = "Optional ARN of an existing CLOUDFRONT-scoped WAFv2 Web ACL (in us-east-1) to attach to this distribution. When set, takes precedence over enable_waf and skips creating a per-distribution Web ACL."
+}
+
 variable "enable_waf" {
   type        = bool
   default     = false

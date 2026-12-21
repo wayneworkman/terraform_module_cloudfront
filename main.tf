@@ -188,7 +188,7 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
     }
   }
 
-  web_acl_id = var.enable_waf ? aws_wafv2_web_acl.main[0].arn : null
+  web_acl_id = var.web_acl_arn != null ? var.web_acl_arn : (var.enable_waf ? aws_wafv2_web_acl.main[0].arn : null)
 }
 
 

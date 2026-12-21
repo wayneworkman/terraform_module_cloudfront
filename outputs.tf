@@ -39,18 +39,18 @@ output "certificate_arn" {
 }
 
 output "waf_web_acl_id" {
-  description = "The ID of the WAF Web ACL (if enabled)"
-  value       = var.enable_waf ? aws_wafv2_web_acl.main[0].id : null
+  description = "The ID of the module-managed WAF Web ACL (if enabled)"
+  value       = var.web_acl_arn == null && var.enable_waf ? aws_wafv2_web_acl.main[0].id : null
 }
 
 output "waf_web_acl_arn" {
-  description = "The ARN of the WAF Web ACL (if enabled)"
-  value       = var.enable_waf ? aws_wafv2_web_acl.main[0].arn : null
+  description = "The ARN of the WAF Web ACL attached to the distribution (if any)"
+  value       = var.web_acl_arn != null ? var.web_acl_arn : (var.enable_waf ? aws_wafv2_web_acl.main[0].arn : null)
 }
 
 output "waf_web_acl_capacity" {
-  description = "The capacity units consumed by the WAF Web ACL (if enabled)"
-  value       = var.enable_waf ? aws_wafv2_web_acl.main[0].capacity : null
+  description = "The capacity units consumed by the module-managed WAF Web ACL (if enabled)"
+  value       = var.web_acl_arn == null && var.enable_waf ? aws_wafv2_web_acl.main[0].capacity : null
 }
 
 output "route53_record_fqdn" {
